@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanban Board</title>
+<link rel="stylesheet" href="kanban.css">
+</head>
+<body>
+<div id="app_container">
+<div id="header">
+<div id="brand_image"></div>
+<div id="name">
+<strong style="font-size:30px;">Kanban Board</strong><br>
+Studio Workflow . V0.1 Static
+</div>
+<div id="input">
+<form id="task-form">
+<input type="text" id="text1" placeholder="Draft a new task...." required>
+<select id="select">
+<option value="High">Priority: High</option>
+<option value="Medium">Priority: Medium</option>
+<option value="Low">Priority: Low</option>
+</select>
+<input type="submit" value="+Add Task" id="click">
+</form>
+</div>
+</div>
+<div id="maincontainer">
+<div class="container" data-status="todo">
+<div class="sub1">
+<div style="height:12px; width:12px; border-radius:50%; border:2px solid black; background-color: red;"></div>
+<div class="work"><strong>To Do</strong></div>
+<div class="amount">3</div>
+</div>
+<hr class="dotted-line">
+<div id="container1" class="task-list" data-status="todo">
+<div class="subcontainer1" draggable="true" data-priority="High">
+<div class="task_level">High</div>
+<div class="task">Create Portfolio Homepage</div>
+<hr class="solid-line">
+<div class="date">Dec 17, 2026</div>
+</div>
+<div class="subcontainer1" draggable="true" data-priority="Medium">
+<div class="task_level">Medium</div>
+<div class="task">Add Projects Section</div>
+<hr class="solid-line">
+<div class="date">Dec 17, 2026</div>
+</div>
+<div class="subcontainer1" draggable="true" data-priority="Low">
+<div class="task_level">Low</div>
+<div class="task">Choose Website Fonts And Colors</div>
+<hr class="solid-line">
+<div class="date">Dec 17, 2026</div>
+</div>
+</div>
+</div>
+<div class="container" data-status="in-progress">
+<div class="sub1">
+<div style="height:12px; width:12px; border-radius:50%; border:2px solid black; background-color: orange;"></div>
+<div class="work"><strong>In Progress</strong></div>
+<div class="amount">2</div>
+</div>
+<hr class="dotted-line">
+<div id="container2" class="task-list" data-status="in-progress">
+<div class="subcontainer1" draggable="true" data-priority="High">
+<div class="task_level">High</div>
+<div class="task">Make The Navbar Responsive</div>
+<hr class="solid-line">
+<div class="date">Dec 13, 2026</div>
+</div>
+<div class="subcontainer1" draggable="true" data-priority="Medium">
+<div class="task_level">Medium</div>
+<div class="task">Connect Contact Form</div>
+<hr class="solid-line">
+<div class="date">Dec 13, 2026</div>
+</div>
+</div>
+</div>
+<div class="container" data-status="done">
+<div class="sub1">
+<div style="height:12px; width:12px; border-radius:50%; border:2px solid black; background-color: green;"></div>
+<div class="work"><strong>Done</strong></div>
+<div class="amount">1</div>
+</div>
+<hr class="dotted-line">
+<div id="container3" class="task-list" data-status="done">
+<div class="subcontainer1" draggable="true" data-priority="Low">
+<div class="task_level">Low</div>
+<div class="task">Set Up Project Structure</div>
+<hr class="solid-line">
+<div class="date">Dec 12, 2026</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
