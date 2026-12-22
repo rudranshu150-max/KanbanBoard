@@ -113,6 +113,20 @@ body {
     width: 190px;
     cursor: pointer;
 }
+#status{
+  height: 44px;
+    border-radius: 9px;
+    border: 2px solid black;
+    border-bottom: 5px solid black;
+    border-right: 5px solid black;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 0 14px;
+    color: #111;
+    background-color: #fff;
+    outline: none;
+    transition: background-color 0.15s ease;  
+}
 
 #click {
     width: 125px;
@@ -213,6 +227,12 @@ body {
     cursor: grab;
     transition: transform 0.15s ease;
 }
+.subcontainer1-footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
 
 .subcontainer1:hover {
     transform: translateY(-2px);
@@ -265,12 +285,11 @@ body {
     display: inline-block;
     font-size: 13px;
     font-weight: 600;
-    color: #6b655c;
-}
+    color: #6b655c;}
+
 .subcontainer1.dragging {
     opacity: 0.5;
-    cursor: grabbing;
-}
+    cursor: grabbing;}
 
 .task-list.drag-over {
     outline: 2px dashed black;
@@ -346,5 +365,169 @@ body {
         width: auto;
         padding: 0 18px;
         flex-shrink: 0;
+    }
+}
+#control{
+    margin-left: 160px;
+    margin-top: 0px;
+}
+#status {
+    cursor: pointer;
+}
+
+#status:focus {
+    background-color: #fdfbf7;
+}
+
+#text1:focus,
+#select:focus,
+#status:focus {
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 #1a1a1a;
+}
+
+.subcontainer1 {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+}
+
+.subcontainer1:hover {
+    transform: translate(-2px, -3px);
+}
+
+.subcontainer1:active {
+    cursor: grabbing;
+}
+
+.subcontainer1.dragging {
+    opacity: 0.45;
+    transform: rotate(1.5deg) scale(1.02);
+    cursor: grabbing;
+}
+
+.task-list {
+    transition: background-color 0.2s ease, outline-color 0.2s ease;
+}
+.task_level {
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.task_level:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.95);
+}
+
+.task_level:active {
+    transform: scale(0.94);
+}
+.task {
+    border-radius: 6px;
+    padding: 2px 4px;
+    margin-left: -4px;
+    transition: background-color 0.15s ease;
+    cursor: text;
+}
+
+.task:hover {
+    background-color: #f7f4ec;
+}
+
+.task[contenteditable="true"] {
+    outline: 2px dashed #1a1a1a;
+    background-color: #fffdf5;
+    cursor: text;
+}
+.control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.left, .right, .delete {
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid #1a1a1a;
+    border-bottom-width: 4px;
+    border-right-width: 4px;
+    border-radius: 7px;
+    transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.left, .right {
+    background-color: #f4f1ea;
+    color: #1a1a1a;
+}
+
+.left:hover, .right:hover {
+    background-color: #ffe8a3;
+    transform: translate(-1px, -1px);
+}
+
+.delete {
+    margin-left: auto;
+    background-color: #ffdad6;
+    color: #7a1414;
+}
+
+.delete:hover {
+    background-color: #e63946;
+    color: #ffffff;
+    transform: translate(-1px, -1px);
+}
+
+.left:active, .right:active, .delete:active {
+    transform: translate(2px, 2px);
+}
+#container1 .left,
+#container3 .right {
+    opacity: 0.35;
+    pointer-events: none;
+}
+.card-pop {
+    animation: cardPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-exit {
+    animation: cardExit 0.18s ease forwards;
+}
+
+.bump {
+    animation: bump 0.25s ease;
+}
+
+.shake {
+    animation: shake 0.3s ease;
+    border-color: #e63946 !important;
+}
+
+@keyframes cardPop {
+    from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardExit {
+    to { opacity: 0; transform: scale(0.92); }
+}
+
+@keyframes bump {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.22); background-color: #ffe8a3; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-6px); }
+    75%      { transform: translateX(6px); }
+}
+
+@media (max-width: 560px) {
+    #status {
+        flex: 1;
+        width: auto;
     }
 }
