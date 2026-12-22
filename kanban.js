@@ -7,8 +7,6 @@ const STATUS_MAP = {
 "In Progress": "in-progress",
 "Done": "done"
 };
-
-// Default sample tasks (used on first visit)
 const defaultTasks = [
 { id: 1, title: "Add Projects Section", priority: "Medium", status: "todo", date: "Dec 17, 2026" },
 { id: 2, title: "Choose Website Fonts And Colors", priority: "Low", status: "todo", date: "Dec 17, 2026" },
@@ -16,8 +14,6 @@ const defaultTasks = [
 { id: 4, title: "Connect Contact Form", priority: "Medium", status: "in-progress", date: "Dec 13, 2026" },
 { id: 5, title: "Set Up Project Structure", priority: "Low", status: "done", date: "Dec 12, 2026" }
 ];
-
-// Single source of truth
 let tasks = loadTasks();
 
 const form = document.querySelector("#task-form");
@@ -124,8 +120,6 @@ control.append(leftBtn, rightBtn, deleteBtn);
 card.append(level, title, hr, date, control);
 return card;
 }
-
-// Clear all columns, rebuild from `tasks`, and update counts from data
 function render(animateId = null, animateCounts = true) {
 const counts = { "todo": 0, "in-progress": 0, "done": 0 };
 
@@ -155,8 +149,6 @@ counter.classList.add("bump");
 }
 });
 }
-
-// 1. Add task via form submit
 form.addEventListener("submit", (event) => {
 event.preventDefault();
 
@@ -184,8 +176,6 @@ render(newTask.id);
 taskInput.value = "";
 taskInput.focus();
 });
-
-// 2. Single delegated click listener on the board using event.target & data-id
 board.addEventListener("click", (event) => {
 const target = event.target;
 const id = Number(target.dataset.id);
@@ -193,8 +183,6 @@ if (!id) return;
 
 const task = tasks.find((t) => t.id === id);
 if (!task) return;
-
-// Move left
 if (target.classList.contains("left")) {
 const idx = STATUS_ORDER.indexOf(task.status);
 if (idx > 0) {
@@ -204,8 +192,6 @@ render(task.id);
 }
 return;
 }
-
-// Move right
 if (target.classList.contains("right")) {
 const idx = STATUS_ORDER.indexOf(task.status);
 if (idx < STATUS_ORDER.length - 1) {
@@ -215,8 +201,6 @@ render(task.id);
 }
 return;
 }
-
-// Delete with confirm()
 if (target.classList.contains("delete")) {
 if (confirm(`Delete "${task.title}"?`)) {
 tasks = tasks.filter((t) => t.id !== id);
@@ -225,8 +209,6 @@ render();
 }
 return;
 }
-
-// Cycle priority badge on click
 if (target.classList.contains("task_level")) {
 const nextIdx = (PRIORITIES.indexOf(task.priority) + 1) % PRIORITIES.length;
 task.priority = PRIORITIES[nextIdx];
@@ -234,8 +216,6 @@ saveTasks();
 render();
 }
 });
-
-// 3. Double-click task title to edit inline
 board.addEventListener("dblclick", (event) => {
 const target = event.target;
 if (!target.classList.contains("task")) return;
@@ -279,8 +259,6 @@ finishEdit(true);
 target.addEventListener("keydown", onKeyDown);
 target.addEventListener("blur", onBlur, { once: true });
 });
-
-// 4. Drag-and-drop synced back to `tasks` + render()
 let draggedCard = null;
 
 board.addEventListener("dragstart", (event) => {
@@ -360,6 +338,4 @@ return offset < 0 && offset > closest.offset
 { offset: Number.NEGATIVE_INFINITY, element: null }
 ).element;
 }
-
-// Initial render
 render(null, false);
