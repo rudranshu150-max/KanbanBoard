@@ -1,6 +1,20 @@
-# KanbanBoard_static
-is a clean, responsive Kanban board interface built entirely with semantic HTML5 and modern CSS. Designed to organize workflows visually across stages such as To Do, In Progress and Done, the project highlights structured layout design, clear visual hierarchy, and subtle CSS hover transitions without relying on JavaScript, frameworks, or external libraries.
+# Kanban Board
+A simple Kanban board made with HTML, CSS, and vanilla JavaScript. You can create tasks, move them across columns, edit them inline, and everything stays saved in the browser when you refresh.
 
-The board uses modern CSS Flexbox, Grid, and media queries so that columns and task cards adapt smoothly across desktop, tablet, and mobile screens. Because it has zero dependencies and requires no installation or build steps, you can run it immediately by cloning the repository and opening `index.html` in any web browser.
+## What it does
+- Add tasks with a title, priority (High, Medium, Low), and starting column
+- Move cards between To Do, In Progress, and Done using the arrow buttons or by dragging them
+- Reorder cards inside a column with drag and drop
+- Double-click any task title to edit it (Enter to save, Escape to cancel)
+- Click a card's priority badge to cycle between Low, Medium, and High
+- Delete tasks with a confirmation popup
+- Keeps column counts updated automatically
+- Saves all changes to `localStorage` so nothing is lost on refresh
 
-This project serves as a lightweight front-end foundation for task management tools. Planned future improvements include JavaScript support for adding tasks, drag-and-drop card movement, and saving board state locally.
+## How it works
+All tasks are kept in a `tasks` array in `kanban.js` with an `id`, `title`, `priority`, `status`, and `date`. Anytime you add, edit, move, or delete a task, the array updates, gets saved to `localStorage`, and `render()` redraws the board and counts from that data.
+
+## Files
+- `index.html` - board layout and the add-task form
+- `kanban.css` - card styling, layout, and mobile responsiveness
+- `kanban.js` - task state, rendering, event handling, drag and drop, and storage
