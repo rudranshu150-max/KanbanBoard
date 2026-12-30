@@ -531,3 +531,107 @@ body {
         width: auto;
     }
 }
+#toolbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+#search-input {
+    flex: 1;
+    max-width: 420px;
+    height: 44px;
+    border-radius: 9px;
+    border: 2px solid black;
+    border-bottom: 5px solid black;
+    border-right: 5px solid black;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 0 14px;
+    color: #111;
+    background-color: #fff;
+    outline: none;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+#search-input::placeholder {
+    color: #888;
+}
+
+#search-input:focus {
+    background-color: #fdfbf7;
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 #1a1a1a;
+}
+
+#import-btn {
+    height: 44px;
+    padding: 0 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    background-color: #ffe8a3;
+    border: 2px solid black;
+    border-bottom: 5px solid black;
+    border-right: 5px solid black;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+#import-btn:hover:not(:disabled) {
+    background-color: #ffd966;
+    transform: translate(-1px, -1px);
+}
+
+#import-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+}
+
+#import-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#import-message {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: none;
+    padding: 10px 14px;
+    border: 2px solid black;
+    border-radius: 9px;
+    box-shadow: 3px 3px 0 #1a1a1a;
+}
+
+#import-message.error {
+    display: block;
+    background-color: #ffdad6;
+    color: #7a1414;
+}
+
+#import-message.success {
+    display: block;
+    background-color: #d3f3d8;
+    color: #145224;
+}
+
+#maincontainer {
+    margin-top: 24px;
+}
+
+@media (max-width: 560px) {
+    #toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #search-input {
+        max-width: 100%;
+    }
+}
