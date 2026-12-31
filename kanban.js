@@ -1,4 +1,4 @@
-const STORAGE_KEY = "kanban_tasks";
+const STORAGE_KEY = "kanban_tasks"; 
 const SAMPLE_API_URL = "https://jsonplaceholder.typicode.com/todos?_limit=5";
 const STATUS_ORDER = ["todo", "in-progress", "done"];
 const PRIORITIES = ["Low", "Medium", "High"];
