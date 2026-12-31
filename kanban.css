@@ -609,3 +609,40 @@ body {
         max-width: 100%;
     }
 }
+.container {
+    max-height: 540px;
+    overflow: hidden;
+}
+
+.task-list {
+    flex: 1;
+    min-height: 140px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 16px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #1a1a1a transparent;
+}
+
+.subcontainer1 {
+    flex-shrink: 0;
+}
+.task-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.task-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+    background-color: #1a1a1a;
+    border-radius: 999px;
+    border: 2px solid #e3dbca;
+}
+
+@media (max-width: 860px) {
+    .container {
+        max-height: 440px;
+    }
+}
