@@ -3,6 +3,14 @@ const SAMPLE_API_URL = "https://jsonplaceholder.typicode.com/todos?_limit=5";
 const STATUS_ORDER = ["todo", "in-progress", "done"];
 const PRIORITIES = ["Low", "Medium", "High"];
 
+const ENGLISH_TITLES = [
+    "Design landing page hero section",
+    "Build responsive navigation bar",
+    "Add dark mode toggle",
+    "Set up project repository",
+    "Test layout on mobile devices"
+];
+
 const STATUS_MAP = {
     "To Do": "todo",
     "In Progress": "in-progress",
@@ -175,7 +183,7 @@ async function importSampleTasks() {
 
         const importedTasks = data.map((item, index) => ({
             id: baseId + index,
-            title: item.title,
+            title: ENGLISH_TITLES[index] || item.title,
             priority: item.completed ? "Low" : "Medium",
             status: item.completed ? "done" : "todo",
             date: today
